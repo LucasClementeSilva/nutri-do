@@ -1,4 +1,4 @@
-import type { Refeicao } from './tipos';
+import { REFEICOES, type Refeicao } from './tipos';
 
 /**
  * Refeição sugerida pelo horário local:
@@ -11,4 +11,9 @@ export function sugerirRefeicao(agora: Date): Refeicao {
   if (minutos >= 15 * 60 && minutos < 18 * 60 + 30) return 'Lanche';
   if (minutos >= 18 * 60 + 30 && minutos < 22 * 60) return 'Jantar';
   return 'Ceia';
+}
+
+/** Agrupa registros por refeição, na ordem do dia. Refeições sem registros vêm com lista vazia. */
+export function agruparPorRefeicao<T extends { refeicao: Refeicao }>(itens: readonly T[]): [Refeicao, T[]][] {
+  return REFEICOES.map((ref) => [ref, itens.filter((i) => i.refeicao === ref)]);
 }
