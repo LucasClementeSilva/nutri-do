@@ -67,6 +67,11 @@ npm run check          tudo acima, na ordem
 - Tolerância vale para kcal e para cada macro com meta. Dia "na meta" = kcal e macros definidos dentro da tolerância. Micronutrientes, fibra e sódio são indicadores à parte.
 - Dia sem registro = "sem dados" e quebra a sequência. Hoje só entra na sequência quando já está na meta.
 - Exclusão lógica (`excluidoEm`) em registros e alimentos próprios, para sincronização futura. "Apagar todos os meus dados" apaga de verdade.
+- Itens excluídos logicamente são apagados de vez após 7 dias (`RETENCAO_EXCLUIDOS_DIAS`, minimização de dados). `excluidoEm` só existe no objeto quando ele está excluído.
+- Textos (nomes) recusam `<`, `>`, caracteres de controle, de direção bidi e BOM. Mensagens de erro citam o campo, nunca o valor.
+- Perfil: idade mínima 19 (DRI de adultos). A B3 da TACO é niacina pré-formada; a DRI é em equivalentes (o % tende a ficar subestimado).
+- Backup cifrado: os parâmetros do cabeçalho entram como AAD do AES-GCM; ao abrir, iterações entre 600 mil e 10 milhões.
+- Sugestão de meta também propõe fibra (14 g/1.000 kcal) e sódio máximo (2.300 mg).
 - Metas com o mesmo início se substituem (índice único `&inicio`). Histórico só leitura.
 - Sem PIN no app no MVP (risco aceito e documentado).
 - `taco.json` versionado; o CI confere que é igual ao regenerado e que os CSVs batem com os hashes de `data/taco-csv/ORIGEM.md`.
