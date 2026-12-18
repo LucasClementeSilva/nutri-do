@@ -20,6 +20,13 @@ npm run check      # typecheck, testes, checagens de segurança e build
 
 Veja [CLAUDE.md](CLAUDE.md) para a arquitetura e as regras do projeto, e [SECURITY.md](SECURITY.md) para reportar vulnerabilidades.
 
+## Documentação
+
+- [Segurança](docs/SEGURANCA.md): checklist OWASP ASVS nível 1 e modelo de ameaças.
+- [Privacidade e LGPD](docs/PRIVACIDADE.md): dados tratados, finalidade, retenção e direitos do titular.
+- [Roadmap](docs/ROADMAP.md): o que está preparado e as opções de sincronização sem custo.
+- [Proteção da branch main](docs/BRANCH-PROTECTION.md).
+
 ## Fonte dos dados
 
 NEPA – Núcleo de Estudos e Pesquisas em Alimentação / Unicamp. *Tabela Brasileira de Composição de Alimentos (TACO)*, 4ª ed. revisada e ampliada. Campinas: NEPA-Unicamp, 2011.
