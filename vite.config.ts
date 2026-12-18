@@ -32,7 +32,7 @@ export default defineConfig({
       // Registro feito em src/pwa.ts (sem script inline, compatível com a CSP).
       injectRegister: false,
       registerType: 'prompt',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         id: '/',
         name: 'Nutri.do',
@@ -47,8 +47,13 @@ export default defineConfig({
         background_color: '#faf7f6',
         theme_color: '#870a28',
         categories: ['health', 'food', 'lifestyle'],
-        // Ícones provisórios; os PNG definitivos (incluindo maskable) chegam na etapa 7.
-        icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+        // Gerados por scripts/gerar-icones.mjs a partir de um único desenho.
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
+        ],
       },
       workbox: {
         // Apenas precache de arquivos do próprio app (mesma origem). Sem runtime caching.
