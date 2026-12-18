@@ -7,6 +7,8 @@ export default function TelaMais(_props: PropsTela) {
     { href: '#/alimentos', titulo: 'Meus alimentos', descricao: 'Cadastre alimentos pelo rótulo' },
     { href: '#/perfil', titulo: 'Perfil', descricao: 'Sexo, idade, peso, altura e atividade' },
     { href: '#/micros', titulo: 'Micronutrientes', descricao: 'Vitaminas e minerais do dia' },
+    { href: '#/dados', titulo: 'Meus dados', descricao: 'Backup, importar e apagar tudo' },
+    { href: '#/privacidade', titulo: 'Privacidade e sobre', descricao: 'O que é guardado, onde e a fonte dos dados' },
   ];
   return (
     <>

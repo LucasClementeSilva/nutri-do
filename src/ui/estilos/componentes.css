@@ -642,3 +642,12 @@ details summary {
   translate: 0 -50%;
   color: var(--cor-texto-suave);
 }
+
+.aviso ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+input[type='file'].entrada {
+  padding: var(--espaco-2);
+}

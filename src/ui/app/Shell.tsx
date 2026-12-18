@@ -13,17 +13,19 @@ const TelaPerfil = lazy(() => import('../metas/TelaPerfil'));
 const TelaMicros = lazy(() => import('../micros/TelaMicros'));
 const TelaAlimentos = lazy(() => import('../alimentos/TelaAlimentos'));
 const TelaMais = lazy(() => import('../mais/TelaMais'));
+const TelaMeusDados = lazy(() => import('../dados/TelaMeusDados'));
+const TelaPrivacidade = lazy(() => import('../privacidade/TelaPrivacidade'));
 
 const ABAS: { rota: Rota; rotulo: string; icone: NomeIcone; ativaEm: readonly Rota[] }[] = [
   { rota: 'dia', rotulo: 'Dia', icone: 'dia', ativaEm: ['dia', 'registrar', 'micros'] },
   { rota: 'historico', rotulo: 'Histórico', icone: 'historico', ativaEm: ['historico'] },
   { rota: 'metas', rotulo: 'Metas', icone: 'metas', ativaEm: ['metas', 'perfil'] },
-  { rota: 'mais', rotulo: 'Mais', icone: 'mais', ativaEm: ['mais', 'alimentos'] },
+  { rota: 'mais', rotulo: 'Mais', icone: 'mais', ativaEm: ['mais', 'alimentos', 'dados', 'privacidade'] },
 ];
 
 const TITULOS: Record<Rota, string> = {
   dia: 'Dia', registrar: 'Registrar', historico: 'Histórico', metas: 'Metas', perfil: 'Perfil',
-  micros: 'Micronutrientes', alimentos: 'Meus alimentos', mais: 'Mais',
+  micros: 'Micronutrientes', alimentos: 'Meus alimentos', mais: 'Mais', dados: 'Meus dados', privacidade: 'Privacidade e sobre',
 };
 
 function Tela({ rota, props }: { rota: Rota; props: PropsTela }) {
@@ -36,6 +38,8 @@ function Tela({ rota, props }: { rota: Rota; props: PropsTela }) {
     case 'micros': return <TelaMicros {...props} />;
     case 'alimentos': return <TelaAlimentos {...props} />;
     case 'mais': return <TelaMais {...props} />;
+    case 'dados': return <TelaMeusDados {...props} />;
+    case 'privacidade': return <TelaPrivacidade {...props} />;
   }
 }
 
