@@ -14,7 +14,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:src": "node scripts/check-src.mjs",
+    "check:dist": "node scripts/check-dist.mjs",
+    "check": "npm run typecheck && npm test && npm run check:src && npm run build && npm run check:dist"
   },
   "dependencies": {
     "dexie": "4.4.7",
