@@ -478,3 +478,18 @@
   padding: 0;
   list-style: none;
 }
+
+.item-meta {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--espaco-3);
+}
+
+.item-meta:first-child { padding-top: 0; }
+.item-meta:last-child { padding-bottom: 0; }
+
+.cartao.pequeno,
+.aviso {
+  display: grid;
+  gap: var(--espaco-2);
+}
