@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { casaPadrao, esperadosPara, lerRegras, problemasHtml } from './check-deploy.mjs';
+import { casaPadrao, esperadosPara, lerRegras, problemasHtml, tldPrecarregado } from './check-deploy.mjs';
 
 describe('lerRegras', () => {
   it('lê caminhos e cabeçalhos, ignorando comentários', () => {
@@ -48,5 +48,13 @@ describe('problemasHtml', () => {
     expect(p.some((x) => x.includes('x.example'))).toBe(true);
     expect(p.some((x) => x.includes('Web Analytics'))).toBe(true);
     expect(p).toContain('<style> inline no HTML');
+  });
+});
+
+describe('tldPrecarregado', () => {
+  it('reconhece .dev, .app e .page', () => {
+    expect(tldPrecarregado('nutri-do.conta.workers.dev')).toBe(true);
+    expect(tldPrecarregado('nutri-do.pages.dev')).toBe(true);
+    expect(tldPrecarregado('exemplo.com.br')).toBe(false);
   });
 });

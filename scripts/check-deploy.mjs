@@ -1,10 +1,10 @@
 // Confere o site publicado: cabeçalhos de public/_headers, cache, HTTPS, tipos e ausência de scripts injetados.
-// Uso: npm run check:deploy -- https://nutri-do.pages.dev
+// Uso: npm run check:deploy -- https://nutri-do.<conta>.workers.dev
 // Só faz requisições GET ao endereço informado (o próprio app). Nenhum dado pessoal é enviado.
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-/** Lê o formato do _headers do Cloudflare Pages: linhas de caminho seguidas de cabeçalhos indentados. */
+/** Lê o formato do _headers do Cloudflare (Workers static assets e Pages): linhas de caminho seguidas de cabeçalhos indentados. */
 export function lerRegras(texto) {
   const regras = [];
   let atual = null;
@@ -48,6 +48,13 @@ export function problemasHtml(html) {
   return problemas;
 }
 
+/** TLDs inteiros na lista de pré-carregamento HSTS dos navegadores: eles nunca abrem http:// nesses domínios. */
+export const TLDS_HSTS_PRECARREGADOS = ['dev', 'app', 'page'];
+
+export function tldPrecarregado(host) {
+  return TLDS_HSTS_PRECARREGADOS.includes(host.split('.').pop() ?? '');
+}
+
 async function obter(url, opcoes = {}) {
   return fetch(url, { redirect: 'manual', headers: { 'user-agent': 'nutrido-check-deploy' }, ...opcoes });
 }
@@ -89,8 +96,9 @@ export async function verificar(base, regras) {
       checar(obtido === valor, `${caminho}: ${nome}${obtido === valor ? '' : ` = ${obtido ?? '(ausente)'}; esperado ${valor}`}`);
     }
     if (!('cache-control' in esperado)) avisos.push(`${caminho}: sem Cache-Control no _headers (servidor usa ${r.headers.get('cache-control') ?? 'o padrão'})`);
+    if (caminho === '/' && r.headers.get('nel')) avisos.push('/: NEL/Report-To do Cloudflare (o navegador relata só falhas de rede ao próprio Cloudflare; cabeçalho adicionado pela plataforma)');
     const acao = r.headers.get('access-control-allow-origin');
-    if (acao) avisos.push(`${caminho}: Access-Control-Allow-Origin: ${acao} (padrão do Pages; conteúdo é público e estático)`);
+    if (acao) avisos.push(`${caminho}: Access-Control-Allow-Origin: ${acao} (padrão da plataforma; conteúdo é público e estático)`);
     if (!resposta) await r.arrayBuffer();
   }
 
@@ -108,7 +116,11 @@ export async function verificar(base, regras) {
     try {
       const http = await obter(base.replace('https://', 'http://') + '/');
       const destino = http.headers.get('location') ?? '';
-      checar([301, 302, 307, 308].includes(http.status) && destino.startsWith('https://'), `http:// redireciona para https:// (${http.status})`);
+      const redireciona = [301, 302, 307, 308].includes(http.status) && destino.startsWith('https://');
+      const host = new URL(base).hostname;
+      if (redireciona) ok.push(`http:// redireciona para https:// (${http.status})`);
+      else if (tldPrecarregado(host)) avisos.push(`http:// responde ${http.status} sem redirecionar; sem risco: o TLD .${host.split('.').pop()} é HSTS pré-carregado nos navegadores`);
+      else falhas.push(`http:// não redireciona para https:// (${http.status})`);
     } catch {
       avisos.push('não foi possível testar http:// (rede bloqueou a porta 80?)');
     }
@@ -121,7 +133,7 @@ const executadoDireto = import.meta.url === pathToFileURL(process.argv[1] ?? '')
 if (executadoDireto) {
   const base = (process.argv[2] ?? '').replace(/\/+$/, '');
   if (!/^https?:\/\/[^/]+$/.test(base)) {
-    process.stderr.write('Uso: npm run check:deploy -- https://<projeto>.pages.dev\n');
+    process.stderr.write('Uso: npm run check:deploy -- https://nutri-do.<conta>.workers.dev\n');
     process.exit(2);
   }
   const regras = lerRegras(readFileSync(new URL('../public/_headers', import.meta.url), 'utf8'));
