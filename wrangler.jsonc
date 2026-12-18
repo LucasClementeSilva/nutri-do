@@ -4,6 +4,9 @@
 {
   "name": "nutri-do",
   "compatibility_date": "2026-12-01",
+  // Endereço público *.workers.dev e URLs de prévia por branch (explícitos para não depender do padrão).
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     // Saída do `npm run check` (o build). O public/_headers vai junto e define os cabeçalhos.
     "directory": "./dist",
