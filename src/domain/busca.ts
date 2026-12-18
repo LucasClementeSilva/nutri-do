@@ -1,7 +1,8 @@
 /**
  * Busca de alimentos tolerante a acentos, maiúsculas, pontuação e ordem das palavras.
- * Versão básica (etapa 3): todas as palavras digitadas precisam ser início de alguma
- * palavra do nome. O ranking (preparos prontos antes de crus) chega na etapa 4.
+ * Todas as palavras digitadas precisam ser início de alguma palavra do nome.
+ * Ranking: nome que começa pelo termo, palavras inteiras, nomes curtos e preparos prontos
+ * (cozido, grelhado, assado...) antes de crus, a menos que a pessoa digite "cru".
  */
 
 const LIMITE_TERMO = 120;
@@ -37,15 +38,34 @@ export function casa(palavrasNome: readonly string[], palavrasBusca: readonly st
   return palavrasBusca.every((b) => palavrasNome.some((n) => n.startsWith(b)));
 }
 
+const PRONTOS = new Set([
+  'cozido', 'cozida', 'cozidos', 'cozidas', 'grelhado', 'grelhada', 'assado', 'assada',
+  'refogado', 'refogada', 'frito', 'frita', 'fritos', 'fritas', 'ensopado', 'ensopada',
+  'torrado', 'torrada', 'tostado', 'tostada', 'escaldado', 'escaldada',
+]);
+const CRUS = new Set(['cru', 'crua', 'crus', 'cruas']);
+
+/** Pontuação de relevância (maior = melhor). Só chame para itens que casam com a busca. */
+export function pontuar(palavrasNome: readonly string[], palavrasBusca: readonly string[]): number {
+  let pontos = 0;
+  for (const b of palavrasBusca) pontos += palavrasNome.includes(b) ? 10 : 6;
+  const primeira = palavrasBusca[0];
+  if (primeira !== undefined && palavrasNome[0]?.startsWith(primeira)) pontos += 20;
+  const pediuCru = palavrasBusca.some((b) => b.startsWith('cru'));
+  if (!pediuCru) {
+    if (palavrasNome.some((n) => PRONTOS.has(n))) pontos += 8;
+    if (palavrasNome.some((n) => CRUS.has(n))) pontos -= 8;
+  }
+  return pontos - palavrasNome.length * 0.5;
+}
+
 export function buscar<T>(indice: readonly Indexado<T>[], termo: string, limite = 50): T[] {
   const busca = palavras(termo.slice(0, LIMITE_TERMO));
   if (busca.length === 0) return [];
-  const resultado: T[] = [];
-  for (const { item, palavras: nome } of indice) {
-    if (casa(nome, busca)) {
-      resultado.push(item);
-      if (resultado.length >= limite) break;
-    }
-  }
-  return resultado;
+  const achados: { item: T; pontos: number; ordem: number }[] = [];
+  indice.forEach(({ item, palavras: nome }, ordem) => {
+    if (casa(nome, busca)) achados.push({ item, pontos: pontuar(nome, busca), ordem });
+  });
+  achados.sort((a, b) => b.pontos - a.pontos || a.ordem - b.ordem);
+  return achados.slice(0, limite).map((a) => a.item);
 }
