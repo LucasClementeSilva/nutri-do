@@ -37,6 +37,7 @@ npm run check:src      APIs proibidas em src/
 npm run build          build de produção em dist/
 npm run check:dist     dist/ sem inline, domínios externos, segredos ou source maps
 npm run check          tudo acima, na ordem
+node scripts/gerar-icones.mjs   regenera favicon.svg e os PNG de public/icons (usa o Chrome local; resultado versionado)
 ```
 
 ## Regras de engenharia
@@ -77,4 +78,6 @@ npm run check          tudo acima, na ordem
 - `taco.json` versionado; o CI confere que é igual ao regenerado e que os CSVs batem com os hashes de `data/taco-csv/ORIGEM.md`.
 - Os CSVs do taco-api conferem 100% com a planilha original da Unicamp (ver ORIGEM.md). 6 alimentos não têm kcal na TACO ("*", em reavaliação), entre eles leite integral e desnatado UHT: a UI sinaliza e sugere cadastrar pelo rótulo.
 - Cores: grená, verde e branco (só as cores; nenhum escudo, nome ou símbolo de clube).
+- Ícones: anel de progresso branco + folha verde sobre fundo grená, gerados de um único desenho em `scripts/gerar-icones.mjs`.
+- Nova versão: faixa "Nova versão disponível" com Atualizar/Depois (nunca recarrega sozinho); verificação ao voltar ao app, no máximo 1×/hora.
 - Teste de instalação/offline no celular via preview deploy do Cloudflare Pages (SW exige HTTPS). A categoria "PWA" do Lighthouse não existe mais: usar checklist manual.
