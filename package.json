@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "check:src": "node scripts/check-src.mjs",
     "check:dist": "node scripts/check-dist.mjs",
+    "check:deploy": "node scripts/check-deploy.mjs",
     "check": "npm run typecheck && npm test && npm run check:src && npm run check:taco && npm run build && npm run check:dist"
   },
   "dependencies": {
