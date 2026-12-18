@@ -327,3 +327,59 @@
   text-decoration: none;
   cursor: help;
 }
+
+/* ---------- Dia ---------- */
+
+.navegador-dia {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  margin-bottom: var(--espaco-4);
+}
+
+.navegador-dia__rotulo {
+  display: grid;
+  flex: 1;
+  text-align: center;
+}
+
+.navegador-dia__dia {
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.secao__topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+}
+
+.item-registro {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-1);
+  padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+}
+
+.item-registro--editando {
+  display: grid;
+  padding: var(--espaco-4);
+}
+
+.item-registro__texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-registro__nome {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.vazio {
+  display: grid;
+  justify-items: start;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}

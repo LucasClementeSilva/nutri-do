@@ -38,3 +38,13 @@ describe('recentesEFrequentes', () => {
     expect(recentes.some((a) => a.alimentoId === '9')).toBe(false);
   });
 });
+
+describe('agruparPorRefeicao', () => {
+  it('mantém a ordem das refeições e inclui as vazias', async () => {
+    const { agruparPorRefeicao } = await import('./refeicoes');
+    const grupos = agruparPorRefeicao([{ refeicao: 'Jantar' as const, n: 1 }, { refeicao: 'Café da manhã' as const, n: 2 }, { refeicao: 'Jantar' as const, n: 3 }]);
+    expect(grupos.map(([r, itens]) => [r, itens.map((i) => i.n)])).toEqual([
+      ['Café da manhã', [2]], ['Almoço', []], ['Lanche', []], ['Jantar', [1, 3]], ['Ceia', []],
+    ]);
+  });
+});
