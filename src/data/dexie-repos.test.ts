@@ -131,6 +131,8 @@ describe('AlimentosPropriosRepo', () => {
     expect(await repos.alimentosProprios.obter(b.id)).toBeUndefined();
     expect(await repos.alimentosProprios.listar()).toHaveLength(1);
     await expect(repos.alimentosProprios.atualizar(b.id, novoAlimento)).rejects.toBeInstanceOf(ErroNaoEncontrado);
+    await repos.alimentosProprios.restaurar(b.id);
+    expect(await repos.alimentosProprios.obter(b.id)).not.toHaveProperty('excluidoEm');
   });
 
   it('rejeita id malformado', async () => {

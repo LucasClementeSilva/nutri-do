@@ -33,6 +33,7 @@ export interface AlimentosPropriosRepo {
   adicionar(novo: NovoAlimentoProprio): Promise<AlimentoProprio>;
   atualizar(id: string, dados: NovoAlimentoProprio): Promise<void>;
   excluir(id: string): Promise<void>;
+  restaurar(id: string): Promise<void>;
 }
 
 export interface ConfigRepo {
