@@ -66,9 +66,11 @@ export default function TelaPrivacidade({ navegar }: PropsTela) {
 
         <h2>Sobre</h2>
         <p>
-          Nutri.do, versão {__VERSAO_APP__}. Código aberto (licença MIT):{' '}
-          <a href={REPOSITORIO} target="_blank" rel="noopener noreferrer">{REPOSITORIO.replace('https://', '')}</a>.
-          Para relatar uma falha de segurança, veja o arquivo SECURITY.md do repositório.
+          Nutri.do, versão {__VERSAO_APP__}. Código aberto, licença MIT. Para relatar uma falha de segurança, veja o arquivo
+          SECURITY.md do repositório:
+        </p>
+        <p>
+          <a className="link-bloco" href={REPOSITORIO} target="_blank" rel="noopener noreferrer">{REPOSITORIO.replace('https://', '')}</a>
         </p>
       </div>
     </>

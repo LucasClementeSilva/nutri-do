@@ -59,6 +59,8 @@ export function Exportar({ ultimoBackupEm }: { ultimoBackupEm: number | undefine
         </fieldset>
         {comSenha ? (
           <>
+{/* Usuário oculto: ajuda gerenciadores de senha a associar a senha do backup a este app. */}
+            <input type="text" name="usuario" autoComplete="username" value="Backup do Nutri.do" readOnly hidden />
             <CampoTexto rotulo="Senha" type="password" autoComplete="new-password" value={senha}
               onChange={(e) => setSenha(e.target.value)} ajuda={`Pelo menos ${SENHA_MIN} caracteres. Sem a senha, o backup não pode ser aberto: não há como recuperá-la.`} />
             <CampoTexto rotulo="Confirme a senha" type="password" autoComplete="new-password" value={confirmacao}
