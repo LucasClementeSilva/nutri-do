@@ -1,0 +1,72 @@
+# CLAUDE.md — Nutri.do
+
+PWA pessoal de controle de calorias, macros e micronutrientes com a Tabela TACO.
+A especificação completa é [ESPECIFICACAO.md](ESPECIFICACAO.md): ela é a fonte da verdade.
+
+## Premissas (valem para toda decisão)
+
+1. **Gratuito:** custo zero. Nenhum serviço pago, nenhuma API com chave, nenhum servidor próprio.
+2. **Enxuto:** mínimo de dependências e código. Toda dependência nova precisa de justificativa (o que resolve, tamanho, manutenção). Prefira APIs nativas.
+3. **Escalável:** local-first e estático (CDN). Cada usuário guarda os próprios dados no aparelho. Repositórios atrás de interfaces para plugar sincronização no futuro.
+4. **Seguro e em conformidade:** OWASP Top 10, ASVS nível 1, LGPD (dados de saúde = dados sensíveis). Nada sai do aparelho sem ação explícita do usuário.
+
+## Arquitetura
+
+```
+src/domain   funções puras (sem React, sem IndexedDB): tipos, nutrientes, metas, datas, busca, validacao, cripto
+src/data     taco.json, FonteAlimentos, interfaces de repositório (repos.ts), Dexie (db.ts) e implementações
+src/ui       componentes React; acessam dados só pelos repositórios
+scripts/     build-taco.mjs, check-src.mjs, check-dist.mjs
+data/        CSVs da TACO + LICENSE MIT do taco-api
+docs/        SEGURANCA.md, PRIVACIDADE.md, ROADMAP.md, BRANCH-PROTECTION.md
+public/      ícones, _headers (cabeçalhos do Cloudflare Pages)
+```
+
+Stack: Vite 8 + React 19 + TypeScript 7 (strict) + vite-plugin-pwa + Dexie 4 + Vitest. CSS puro, fontes do sistema.
+
+## Comandos
+
+```
+npm ci                 instala exatamente o lockfile
+npm run dev            servidor de desenvolvimento (vite --host para testar no celular)
+npm run typecheck      tsc --noEmit
+npm test               vitest run
+npm run check:src      APIs proibidas em src/
+npm run build          build de produção em dist/
+npm run check:dist     dist/ sem inline, domínios externos, segredos ou source maps
+npm run check          tudo acima, na ordem
+```
+
+## Regras de engenharia
+
+- Uma etapa por vez (ESPECIFICACAO.md §9). Ao fim de cada etapa: typecheck, testes e build; mostrar o que mudou e esperar o ok.
+- Um commit por tarefa, em Conventional Commits, em português.
+- Proibido: `innerHTML`, `dangerouslySetInnerHTML`, `eval`, `new Function`, `document.write`, `console.*` em `src/` (o `check:src` falha).
+- Nenhum dado de saúde em URL, log, título de página ou mensagem de erro.
+- Datas do dia sempre no fuso local, 'AAAA-MM-DD', via `src/domain/datas.ts`. Nunca `toISOString()`.
+- Carimbos de tempo (`criadoEm`, `atualizadoEm`, `excluidoEm`) em milissegundos (`Date.now()`).
+- `null` em nutriente = não analisado. Nunca somar como zero sem sinalizar (*) na interface.
+- Toda entrada validada em `src/domain/validacao.ts` (funções próprias e tipadas).
+- Esquema Dexie versionado: para mudar, `db.version(n + 1)` com `upgrade`. Nunca alterar uma versão publicada.
+- Números formatados em pt-BR. Acessibilidade WCAG 2.1 AA (labels, contraste, foco visível, alvos ≥ 44 px, `inputmode="decimal"`).
+- CSP sem `'unsafe-inline'`/`'unsafe-eval'`: nada de `<script>`/`<style>` inline nem atributos `style=` no HTML (a prop `style` do React é permitida, pois usa o CSSOM).
+- Dependências com versão exata (`.npmrc` com `save-exact`); `ignore-scripts=true` bloqueia scripts de instalação.
+- Orçamento: JS inicial < 150 KB gzip; `taco.json` por import dinâmico.
+
+## Decisões tomadas (Etapa 1)
+
+- Repositório GitHub público; deploy em `*.pages.dev` (sem domínio próprio). Licença MIT. Nome do app: "Nutri.do".
+- Vitamina A = coluna `rae` (µg RAE) do CSV. "Tr" (traço) → 0; não analisado → `null`.
+- Alimentos da TACO só em gramas (o usuário pesa tudo, inclusive líquidos). `ml` só em alimento próprio cujo rótulo é por 100 ml.
+- DRI por sexo e faixa etária (19–30, 31–50, 51–70, > 70). Sem gestação/lactação. Sem perfil → pedir para preencher.
+- Sexo no perfil: só masculino/feminino, rotulado "sexo biológico, usado só para os cálculos".
+- Colesterol: valor absoluto, sem % (não há DRI).
+- Sugestão de meta: Mifflin-St Jeor × fator (1,2 / 1,375 / 1,55 / 1,725 / 1,9); objetivo perder −20%, manter 0, ganhar +10%; nunca abaixo da TMB; proteína em g/kg, gordura 0,8 g/kg, carboidrato completa.
+- Tolerância vale para kcal e para cada macro com meta. Dia "na meta" = kcal e macros definidos dentro da tolerância. Micronutrientes, fibra e sódio são indicadores à parte.
+- Dia sem registro = "sem dados" e quebra a sequência. Hoje só entra na sequência quando já está na meta.
+- Exclusão lógica (`excluidoEm`) em registros e alimentos próprios, para sincronização futura. "Apagar todos os meus dados" apaga de verdade.
+- Metas com o mesmo início se substituem (índice único `&inicio`). Histórico só leitura.
+- Sem PIN no app no MVP (risco aceito e documentado).
+- `taco.json` versionado; o CI confere que é igual ao regenerado.
+- Cores: grená, verde e branco (só as cores; nenhum escudo, nome ou símbolo de clube).
+- Teste de instalação/offline no celular via preview deploy do Cloudflare Pages (SW exige HTTPS). A categoria "PWA" do Lighthouse não existe mais: usar checklist manual.
