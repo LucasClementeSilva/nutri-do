@@ -3,6 +3,8 @@ import { useServicos } from '../app/contexto';
 import { voltar } from '../app/rotas';
 import type { PropsTela } from '../app/tipos';
 import { Cabecalho } from '../comum/Cabecalho';
+import { ApagarTudo } from './ApagarTudo';
+import { Armazenamento } from './Armazenamento';
 import { Exportar } from './Exportar';
 import { Importar } from './Importar';
 
@@ -18,6 +20,8 @@ export default function TelaMeusDados({ navegar }: PropsTela) {
       </p>
       <Exportar ultimoBackupEm={ultimoBackupEm ?? undefined} />
       <Importar />
+      <Armazenamento />
+      <ApagarTudo navegar={navegar} />
     </>
   );
 }
