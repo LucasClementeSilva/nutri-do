@@ -91,3 +91,14 @@ describe('arquivos que não são backup', () => {
     expect(lerBackup(texto(b)).ok).toBe(false);
   });
 });
+
+describe('precisaLembrarBackup', async () => {
+  const { precisaLembrarBackup } = await import('./backup');
+  const DIA = 86_400_000;
+  it('lembra se nunca fez backup ou se passou de 7 dias, e só se houver dados', () => {
+    expect(precisaLembrarBackup(undefined, 10 * DIA, true)).toBe(true);
+    expect(precisaLembrarBackup(undefined, 10 * DIA, false)).toBe(false);
+    expect(precisaLembrarBackup(3 * DIA, 10 * DIA, true)).toBe(false);
+    expect(precisaLembrarBackup(3 * DIA - 1, 10 * DIA, true)).toBe(true);
+  });
+});

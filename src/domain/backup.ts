@@ -122,3 +122,22 @@ export function lerBackup(texto: string): Resultado<ArquivoBackup> {
   const json = lerJson(texto);
   return json.ok ? validarArquivoBackup(json.valor) : json;
 }
+
+export const DIAS_LEMBRETE_BACKUP = 7;
+
+/** true se há dados e o último backup não existe ou tem mais de 7 dias. */
+export function precisaLembrarBackup(ultimoBackupEm: number | undefined, agora: number, temDados: boolean): boolean {
+  if (!temDados) return false;
+  if (ultimoBackupEm === undefined) return true;
+  return agora - ultimoBackupEm > DIAS_LEMBRETE_BACKUP * 86_400_000;
+}
+
+/** Contagem para mostrar antes de importar ("12 registros, 2 metas..."). */
+export function resumoBackup(dados: DadosBackup) {
+  return {
+    registros: dados.registros.length,
+    alimentosProprios: dados.alimentosProprios.length,
+    metas: dados.metas.length,
+    temPerfil: dados.perfil !== null,
+  };
+}
