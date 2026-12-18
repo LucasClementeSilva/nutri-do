@@ -1,0 +1,13 @@
+// Configuração do deploy no Cloudflare Workers (site estático, sem código de servidor).
+// Versionada para o build ser reproduzível: sem ela, o Workers Builds gera uma configuração
+// automática e altera o build do Vite.
+{
+  "name": "nutri-do",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Saída do `npm run check` (o build). O public/_headers vai junto e define os cabeçalhos.
+    "directory": "./dist",
+    // Caminho desconhecido devolve o index.html (as rotas do app usam #).
+    "not_found_handling": "single-page-application"
+  }
+}

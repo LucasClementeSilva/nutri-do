@@ -58,6 +58,8 @@ export default defineConfig({
       workbox: {
         // Apenas precache de arquivos do próprio app (mesma origem). Sem runtime caching.
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,json}'],
+        // Arquivo de configuração que ferramentas de deploy podem gerar no dist/: não é do app.
+        globIgnores: ['**/wrangler.json'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         sourcemap: false,
