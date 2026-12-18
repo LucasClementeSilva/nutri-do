@@ -604,3 +604,18 @@ details summary {
 .tabela td {
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- Micronutrientes ---------- */
+
+.micro {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--espaco-3);
+}
+
+.micro:first-child { padding-top: 0; }
+.micro:last-child { padding-bottom: 0; }
+
+.micro__pct {
+  margin-left: var(--espaco-1);
+}
