@@ -16,9 +16,9 @@ A especificação completa é [ESPECIFICACAO.md](ESPECIFICACAO.md): ela é a fon
 src/domain   funções puras (sem React, sem IndexedDB): tipos, nutrientes, metas, datas, busca, validacao, cripto
 src/data     taco.json, FonteAlimentos, interfaces de repositório (repos.ts), Dexie (db.ts) e implementações
 src/ui       componentes React; acessam dados só pelos repositórios
-scripts/     build-taco.mjs, check-src.mjs, check-dist.mjs
+scripts/     build-taco.mjs, check-src.mjs, check-dist.mjs, check-deploy.mjs, gerar-icones.mjs
 data/        CSVs da TACO + LICENSE MIT do taco-api
-docs/        SEGURANCA.md, PRIVACIDADE.md, ROADMAP.md, BRANCH-PROTECTION.md
+docs/        SEGURANCA.md, PRIVACIDADE.md, ROADMAP.md, DEPLOY.md, BRANCH-PROTECTION.md
 public/      ícones, _headers (cabeçalhos do Cloudflare Pages)
 ```
 
@@ -36,7 +36,8 @@ npm test               vitest run
 npm run check:src      APIs proibidas em src/
 npm run build          build de produção em dist/
 npm run check:dist     dist/ sem inline, domínios externos, segredos ou source maps
-npm run check          tudo acima, na ordem
+npm run check          tudo acima, na ordem (é o build command do Cloudflare Pages)
+npm run check:deploy -- https://<projeto>.pages.dev   confere cabeçalhos, cache e HTML do site publicado
 node scripts/gerar-icones.mjs   regenera favicon.svg e os PNG de public/icons (usa o Chrome local; resultado versionado)
 ```
 
@@ -80,4 +81,5 @@ node scripts/gerar-icones.mjs   regenera favicon.svg e os PNG de public/icons (u
 - Cores: grená, verde e branco (só as cores; nenhum escudo, nome ou símbolo de clube).
 - Ícones: anel de progresso branco + folha verde sobre fundo grená, gerados de um único desenho em `scripts/gerar-icones.mjs`.
 - Nova versão: faixa "Nova versão disponível" com Atualizar/Depois (nunca recarrega sozinho); verificação ao voltar ao app, no máximo 1×/hora.
+- Deploy: Cloudflare Pages ligado ao GitHub (só este repositório), build command `npm run check`, saída `dist`. Web Analytics desligado (injetaria script de terceiros). Pages segue atendendo, apesar de a doc sugerir Workers Builds para projetos novos.
 - Teste de instalação/offline no celular via preview deploy do Cloudflare Pages (SW exige HTTPS). A categoria "PWA" do Lighthouse não existe mais: usar checklist manual.
