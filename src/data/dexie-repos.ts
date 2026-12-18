@@ -169,6 +169,14 @@ export class DexieAlimentosPropriosRepo implements AlimentosPropriosRepo {
     const t = this.amb.agora();
     await this.db.alimentosProprios.update(exigirId(id), { excluidoEm: t, atualizadoEm: t });
   }
+
+  async restaurar(id: string): Promise<void> {
+    const t = this.amb.agora();
+    await this.db.alimentosProprios.where('id').equals(exigirId(id)).modify((a) => {
+      delete a.excluidoEm;
+      a.atualizadoEm = t;
+    });
+  }
 }
 
 const CHAVE_PERFIL = 'perfil';
