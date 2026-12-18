@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useHoje } from '../comum/useHoje';
 import { Icone, type NomeIcone } from '../comum/Icone';
+import { AvisoAtualizacao } from './AvisoAtualizacao';
 import { useRota, type Rota } from './rotas';
 import type { PropsTela } from './tipos';
 import { TelaDia } from '../dia/TelaDia';
@@ -73,6 +74,7 @@ export function Shell() {
     <div className="shell">
       <a className="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
       <main className="shell__conteudo" id="conteudo">
+        <AvisoAtualizacao />
         <Suspense fallback={<p className="carregando" role="status">Carregando…</p>}>
           <Tela rota={rota} props={props} />
         </Suspense>
