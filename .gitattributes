@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.png binary
+# Dados de terceiros: manter bytes idênticos à origem (hashes em data/taco-csv/ORIGEM.md)
+data/taco-csv/** -text
