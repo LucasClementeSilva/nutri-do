@@ -679,3 +679,28 @@ input[type='file'].entrada {
   color: var(--cor-primaria);
   overflow-wrap: anywhere;
 }
+
+/* ---------- Aviso de nova versão ---------- */
+
+.aviso-atualizacao {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-2) var(--espaco-2) var(--espaco-4);
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  background: var(--cor-primaria-suave);
+  color: var(--cor-texto);
+  font-weight: 600;
+}
+
+.aviso-atualizacao__acoes {
+  display: flex;
+  gap: var(--espaco-2);
+}
