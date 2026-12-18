@@ -14,6 +14,7 @@ export const HOSTS_PERMITIDOS = [
   { host: 'react.dev', motivo: 'link em mensagens de erro do React', arquivo: /^index-.*\.js$/ },
   { host: 'bit.ly', motivo: 'links em mensagens de erro do Workbox e do Dexie', arquivo: /^(workbox-|index-).*\.js$/ },
   { host: 'tinyurl.com', motivo: 'link em mensagem de erro do Dexie (IndexedDB ausente)', arquivo: /^index-.*\.js$/ },
+  { host: 'github.com', motivo: 'link para o código-fonte na tela Privacidade e sobre (só um <a>, nada é requisitado)', arquivo: /^TelaPrivacidade-.*\.js$/ },
 ];
 
 export const PADROES_SEGREDO = [
