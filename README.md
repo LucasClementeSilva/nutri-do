@@ -25,7 +25,7 @@ Veja [CLAUDE.md](CLAUDE.md) para a arquitetura e as regras do projeto, e [SECURI
 - [Segurança](docs/SEGURANCA.md): checklist OWASP ASVS nível 1 e modelo de ameaças.
 - [Privacidade e LGPD](docs/PRIVACIDADE.md): dados tratados, finalidade, retenção e direitos do titular.
 - [Roadmap](docs/ROADMAP.md): o que está preparado e as opções de sincronização sem custo.
-- [Deploy no Cloudflare Pages](docs/DEPLOY.md): passo a passo, verificação dos cabeçalhos e teste no celular.
+- [Deploy no Cloudflare Workers](docs/DEPLOY.md): passo a passo, verificação dos cabeçalhos e teste no celular.
 - [Proteção da branch main](docs/BRANCH-PROTECTION.md).
 
 ## Fonte dos dados

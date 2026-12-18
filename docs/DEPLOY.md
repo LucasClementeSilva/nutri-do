@@ -1,62 +1,59 @@
-# Deploy no Cloudflare Pages
+# Deploy no Cloudflare Workers
 
-O Nutri.do é um site estático: o Cloudflare Pages (plano gratuito) baixa o repositório do GitHub, roda o build
-e publica o `dist/` em `https://<projeto>.pages.dev`. Não há servidor, banco nem segredo para configurar.
+O Nutri.do é um site estático publicado como **Worker só com arquivos estáticos** (sem código de servidor): o
+Workers Builds baixa o repositório do GitHub, roda o build e publica o `dist/` em
+`https://nutri-do.<sua-conta>.workers.dev`. Não há banco, segredo nem variável de ambiente para configurar.
 
 Passos conferidos na documentação oficial em 18/12/2026. Os nomes de menus mudam com o tempo, mas a ordem é esta.
 
 ## 1. Conta (uma vez)
 
-1. Crie uma conta gratuita em `dash.cloudflare.com` (não precisa de cartão nem de domínio).
+1. Conta gratuita em `dash.cloudflare.com` (não precisa de cartão nem de domínio).
 2. **Ative a verificação em duas etapas** (My Profile → Authentication). Quem controla a conta controla o
    código que roda no celular de quem usa o app (docs/SEGURANCA.md, "hospedagem comprometida").
+3. O subdomínio da conta (`<sua-conta>.workers.dev`) aparece no endereço público do app. Se ele lembrar seu
+   e-mail ou nome e você preferir outro, troque em Account home → Account details → Subdomain **antes** de
+   divulgar o endereço.
 
-## 2. Criar o projeto ligado ao GitHub
+## 2. Criar o Worker ligado ao GitHub
 
-1. **Workers & Pages → Create application → Pages → Import an existing Git repository.**
-2. Escolha **GitHub** e instale o app "Cloudflare Workers & Pages" com **Only select repositories → nutri-do**
-   (só este repositório, não todos).
-3. Selecione `nutri-do` → **Begin setup** e preencha:
+1. **Workers & Pages → Create application → Import a repository** → GitHub.
+2. Instale o app "Cloudflare Workers & Pages" com **Only select repositories → nutri-do** (só este repositório).
+3. Configure (ou confira depois em **Settings → Build**):
 
    | Campo | Valor |
    |---|---|
-   | Project name | `nutri-do` (vira `nutri-do.pages.dev`; se estiver ocupado, escolha outro) |
-   | Production branch | `main` |
-   | Framework preset | `None` |
+   | Git branch | `main` |
    | Build command | `npm run check` |
-   | Build output directory | `dist` |
+   | Deploy command | `npx wrangler deploy` (padrão) |
+   | Preview command | `npx wrangler preview` (padrão) |
    | Root directory | (vazio) |
-   | Environment variables | nenhuma |
+   | Build variables | nenhuma |
 
+   - O `wrangler.jsonc` do repositório define o nome (`nutri-do`), a pasta publicada (`./dist`) e o modo SPA.
+     Como ele existe, o Cloudflare **não** aplica a "configuração automática" (que alteraria o build do Vite).
    - `npm run check` roda typecheck, testes, checagens de segurança, build e `check:dist`. **Se algo falhar, nada
      é publicado.**
-   - A versão do Node vem do `.nvmrc`. Se o build reclamar da versão, crie a variável `NODE_VERSION` com
-     `22.23.4` (padrão atual do Pages; o projeto exige ≥ 22.12).
-   - As dependências são instaladas pelo Pages com o `.npmrc` do projeto (`ignore-scripts=true` vale também lá).
-4. **Save and Deploy.** O primeiro build leva poucos minutos.
+   - A versão do Node vem do `.nvmrc`. Se o build reclamar, crie a variável `NODE_VERSION` com `24.22.1`
+     (padrão atual da imagem de build; o projeto exige ≥ 22.12).
+   - As dependências são instaladas com o `.npmrc` do projeto (`ignore-scripts=true` vale também lá).
+4. Salve e rode o primeiro deploy.
 
-> A documentação do Cloudflare passou a sugerir "Workers Builds" para projetos novos. O Pages continua
-> disponível e atende o projeto (site estático + `_headers`); a decisão foi registrada no CLAUDE.md.
+## 3. Ajustes
 
-## 3. Ajustes depois do primeiro deploy
-
-1. **Web Analytics: deixe desligado** (projeto → Metrics). Se ligado, o Cloudflare **injeta um script de
-   terceiros** no HTML, o que contraria a premissa de privacidade (a CSP também o bloquearia). O
-   `check:deploy` acusa se isso acontecer.
-2. **Prévias de branch** (Settings → Build → Branch control): mantenha as prévias para `etapa-*` e outras branches
-   de trabalho e **exclua `dependabot/*`** (evita gastar builds; o plano gratuito tem 500 por mês). PRs de
-   forks não geram prévia.
-3. **Prévias são públicas por padrão**, com `X-Robots-Tag: noindex`. Não contêm dados de ninguém (os dados ficam
-   no aparelho), então não há risco de privacidade. Se quiser restringir, use Settings → General → *Enable
-   access policy* (Cloudflare Access, gratuito para poucos usuários).
-4. **Não crie `404.html`**: sem ele, caminhos desconhecidos voltam para o `index.html` (o app usa rotas com `#`).
+1. **Analytics de terceiros: não ligue.** Nada que injete script no HTML (ex.: Web Analytics com snippet). O
+   `check:deploy` acusa script injetado.
+2. **Prévias** (Settings → Build → Branch control → *Enable Preview Builds*): cada push em outra branch gera uma
+   prévia pública em `<nome>-nutri-do.<sua-conta>.workers.dev`. Elas não contêm dados de ninguém (os dados ficam
+   no aparelho). Desligue se preferir economizar builds; para restringir o acesso, use Cloudflare Access.
+3. **Não crie `404.html`**: o modo SPA do `wrangler.jsonc` já devolve o `index.html` para caminhos desconhecidos.
 
 ## 4. Conferir o site publicado
 
 No computador, dentro do projeto:
 
 ```
-npm run check:deploy -- https://nutri-do.pages.dev
+npm run check:deploy -- https://nutri-do.<sua-conta>.workers.dev
 ```
 
 O script (`scripts/check-deploy.mjs`) faz só GETs ao próprio app e confere:
@@ -67,18 +64,25 @@ O script (`scripts/check-deploy.mjs`) faz só GETs ao próprio app e confere:
 - `Content-Type` de cada arquivo;
 - HTML sem script inline, de outra origem ou beacon de analytics;
 - manifesto com ícone maskable;
-- `http://` redirecionando para `https://`.
+- `http://` → `https://`. Em `*.workers.dev` o `http://` responde sem redirecionar. Isso vira aviso, porque o TLD
+  `.dev` inteiro é HSTS pré-carregado: navegadores nunca abrem `http://` nele.
 
-Termina com `0 falha(s)`. Avisos (`!`) são informativos. Exemplo: o Pages acrescenta
-`Access-Control-Allow-Origin: *` por padrão, o que é inofensivo aqui, porque o conteúdo é público e estático.
+Termina com `0 falha(s)`. Avisos (`!`) são informativos:
 
-**Se aparecer cabeçalho duplicado** (valor com vírgula, ex.: `Referrer-Policy = strict-origin-when-cross-origin, no-referrer`):
-quando um caminho casa com várias regras, o Pages concatena os cabeçalhos repetidos. Corrija o `public/_headers` para
-que cada cabeçalho seja definido numa só regra por caminho e publique de novo.
+- `NEL`/`Report-To`: cabeçalhos que o Cloudflare acrescenta. O navegador só relata **falhas** de rede, e só ao
+  próprio Cloudflare (`success_fraction: 0.0`), sem dados do app.
+- `Access-Control-Allow-Origin: *`, se aparecer: padrão da plataforma, inofensivo aqui (conteúdo público e
+  estático).
+
+**Se aparecer cabeçalho duplicado** (valor com vírgula): quando um caminho casa com várias regras do `_headers`,
+os valores repetidos são concatenados. Defina cada cabeçalho numa só regra por caminho e publique de novo.
+
+Opcional: uma nota externa dos cabeçalhos (ex.: securityheaders.com) deve dar **A+**, já que todos os cabeçalhos
+avaliados estão presentes e a CSP não tem `unsafe-inline`.
 
 ## 5. Teste no celular (checklist manual)
 
-A categoria "PWA" do Lighthouse não existe mais; este é o roteiro equivalente. Use o endereço `*.pages.dev`
+A categoria "PWA" do Lighthouse não existe mais; este é o roteiro equivalente. Use o endereço HTTPS publicado
 (o service worker exige HTTPS).
 
 **Android (Chrome)**
@@ -103,8 +107,10 @@ A categoria "PWA" do Lighthouse não existe mais; este é o roteiro equivalente.
 
 ## 6. Rotina
 
-- **Publicar:** merge na `main` → o Pages faz o build e publica. Prévias por branch servem para testar antes.
-- **Voltar uma versão:** projeto → Deployments → escolha um deploy anterior → **Rollback**. Os dados de quem usa
-  não são afetados (ficam no aparelho).
-- **Custo:** R$ 0 (plano gratuito: 500 builds/mês, até 20.000 arquivos, 25 MiB por arquivo).
-- Depois de mudar o `_headers`, rode o `check:deploy` de novo.
+- **Publicar:** merge na `main` → o Workers Builds roda `npm run check` e publica. Prévias por branch servem
+  para testar antes.
+- **Voltar uma versão:** Worker → Deployments → ⋯ ao lado da versão → **Rollback** (ou `wrangler rollback`). Os dados
+  de quem usa não são afetados (ficam no aparelho).
+- **Custo:** R$ 0. Pela documentação de preços, "requests to static assets are free and unlimited": só requisições
+  que executam código de Worker contam no limite diário, e o app não tem código de servidor.
+- Depois de mudar o `_headers` ou o `wrangler.jsonc`, rode o `check:deploy` de novo.

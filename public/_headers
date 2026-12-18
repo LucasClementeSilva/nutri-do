@@ -1,4 +1,4 @@
-# Cabeçalhos HTTP do Cloudflare Pages.
+# Cabeçalhos HTTP do site (arquivos estáticos do Cloudflare Workers; o mesmo formato do Pages).
 # Atenção: se um caminho casa com várias regras, cabeçalhos repetidos são concatenados.
 # Por isso Cache-Control é definido só nas regras específicas abaixo, nunca em /*.
 

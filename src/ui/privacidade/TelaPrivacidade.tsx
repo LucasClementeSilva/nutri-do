@@ -36,7 +36,7 @@ export default function TelaPrivacidade({ navegar }: PropsTela) {
         <p>
           <strong>Nenhum dado seu.</strong> O app não usa analytics, anúncios, rastreadores, fontes nem scripts de terceiros.
           A internet só é usada para baixar os arquivos do próprio app (que depois funcionam offline). Como em qualquer site, o
-          serviço que hospeda esses arquivos (Cloudflare Pages) recebe o endereço IP e o tipo de navegador de quem os baixa, mas
+          serviço que hospeda esses arquivos (Cloudflare) recebe o endereço IP e o tipo de navegador de quem os baixa, mas
           nunca o que você registra.
         </p>
 

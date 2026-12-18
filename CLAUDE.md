@@ -19,7 +19,7 @@ src/ui       componentes React; acessam dados só pelos repositórios
 scripts/     build-taco.mjs, check-src.mjs, check-dist.mjs, check-deploy.mjs, gerar-icones.mjs
 data/        CSVs da TACO + LICENSE MIT do taco-api
 docs/        SEGURANCA.md, PRIVACIDADE.md, ROADMAP.md, DEPLOY.md, BRANCH-PROTECTION.md
-public/      ícones, _headers (cabeçalhos do Cloudflare Pages)
+public/      ícones, robots.txt, _headers (cabeçalhos do site)
 ```
 
 Stack: Vite 8 + React 19 + TypeScript 7 (strict) + vite-plugin-pwa + Dexie 4 + Vitest. CSS puro, fontes do sistema.
@@ -36,8 +36,8 @@ npm test               vitest run
 npm run check:src      APIs proibidas em src/
 npm run build          build de produção em dist/
 npm run check:dist     dist/ sem inline, domínios externos, segredos ou source maps
-npm run check          tudo acima, na ordem (é o build command do Cloudflare Pages)
-npm run check:deploy -- https://<projeto>.pages.dev   confere cabeçalhos, cache e HTML do site publicado
+npm run check          tudo acima, na ordem (é o build command do Workers Builds)
+npm run check:deploy -- https://nutri-do.<conta>.workers.dev   confere cabeçalhos, cache e HTML do site publicado
 node scripts/gerar-icones.mjs   regenera favicon.svg e os PNG de public/icons (usa o Chrome local; resultado versionado)
 ```
 
@@ -59,7 +59,7 @@ node scripts/gerar-icones.mjs   regenera favicon.svg e os PNG de public/icons (u
 
 ## Decisões tomadas (Etapa 1)
 
-- Repositório GitHub público; deploy em `*.pages.dev` (sem domínio próprio). Licença MIT. Nome do app: "Nutri.do".
+- Repositório GitHub público; deploy em `*.workers.dev` (sem domínio próprio). Licença MIT. Nome do app: "Nutri.do".
 - Vitamina A = coluna `rae` (µg RAE) do CSV. "Tr" (traço) → 0; não analisado → `null`.
 - Alimentos da TACO só em gramas (o usuário pesa tudo, inclusive líquidos). `ml` só em alimento próprio cujo rótulo é por 100 ml.
 - DRI por sexo e faixa etária (19–30, 31–50, 51–70, > 70). Sem gestação/lactação. Sem perfil → pedir para preencher.
@@ -81,5 +81,5 @@ node scripts/gerar-icones.mjs   regenera favicon.svg e os PNG de public/icons (u
 - Cores: grená, verde e branco (só as cores; nenhum escudo, nome ou símbolo de clube).
 - Ícones: anel de progresso branco + folha verde sobre fundo grená, gerados de um único desenho em `scripts/gerar-icones.mjs`.
 - Nova versão: faixa "Nova versão disponível" com Atualizar/Depois (nunca recarrega sozinho); verificação ao voltar ao app, no máximo 1×/hora.
-- Deploy: Cloudflare Pages ligado ao GitHub (só este repositório), build command `npm run check`, saída `dist`. Web Analytics desligado (injetaria script de terceiros). Pages segue atendendo, apesar de a doc sugerir Workers Builds para projetos novos.
-- Teste de instalação/offline no celular via preview deploy do Cloudflare Pages (SW exige HTTPS). A categoria "PWA" do Lighthouse não existe mais: usar checklist manual.
+- Deploy: Cloudflare Workers só com arquivos estáticos (Workers Builds ligado ao GitHub, só este repositório), build command `npm run check`, deploy `npx wrangler deploy`. `wrangler.jsonc` versionado (evita a configuração automática, que alterava o build do Vite). Sem analytics que injete script. Avisos aceitos: `http://` sem redirecionar (TLD `.dev` é HSTS pré-carregado) e `NEL`/`Report-To` do Cloudflare.
+- Teste de instalação/offline no celular no endereço `*.workers.dev` publicado (SW exige HTTPS). A categoria "PWA" do Lighthouse não existe mais: usar checklist manual.
