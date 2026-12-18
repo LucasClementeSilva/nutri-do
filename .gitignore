@@ -1,0 +1,25 @@
+# Dependências e build
+node_modules/
+dist/
+dev-dist/
+coverage/
+*.tsbuildinfo
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+*.pem
+*.key
+
+# Backups exportados do app (dados de saúde: nunca versionar)
+nutrido-backup*.json
+*.nutrido
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
