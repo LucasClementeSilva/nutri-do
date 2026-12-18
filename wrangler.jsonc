@@ -7,6 +7,9 @@
   // Endereço público *.workers.dev e URLs de prévia por branch (explícitos para não depender do padrão).
   "workers_dev": true,
   "preview_urls": true,
+  // Exigido pelo `wrangler preview` (comando de prévia do Workers Builds nas branches). Pode ficar vazio:
+  // assets e compatibilidade vêm do nível de cima.
+  "previews": {},
   "assets": {
     // Saída do `npm run check` (o build). O public/_headers vai junto e define os cabeçalhos.
     "directory": "./dist",
