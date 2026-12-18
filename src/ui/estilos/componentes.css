@@ -265,3 +265,65 @@
 .toast__acao {
   color: var(--cor-acao-toast);
 }
+
+/* ---------- Alimentos e prévia ---------- */
+
+.lista--compacta {
+  padding: 0;
+  overflow: hidden;
+}
+
+.item-alimento {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: var(--alvo-toque);
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item-alimento:hover {
+  background: var(--cor-primaria-suave);
+}
+
+.item-alimento__nome {
+  font-weight: 600;
+}
+
+.item-alimento__detalhe {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.previa {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaco-2);
+  margin: 0;
+}
+
+.previa div {
+  display: grid;
+  text-align: center;
+}
+
+.previa dt {
+  color: var(--cor-texto-suave);
+  font-size: 0.75rem;
+}
+
+.previa dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.asterisco {
+  margin-left: 1px;
+  color: var(--cor-alerta);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: help;
+}
