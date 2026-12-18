@@ -428,7 +428,7 @@
 }
 
 .anel__progresso {
-  stroke: var(--cor-sem-dados);
+  stroke: var(--cor-sem-meta);
 }
 
 .anel--abaixo .anel__progresso { stroke: var(--cor-abaixo); }
@@ -472,7 +472,7 @@
 .barra__preenchimento {
   height: 100%;
   border-radius: 999px;
-  background: var(--cor-sem-dados);
+  background: var(--cor-sem-meta);
 }
 
 .faixa-fundo--abaixo { background: var(--cor-abaixo); }
@@ -550,7 +550,7 @@
 .grafico__barra--abaixo { fill: var(--cor-abaixo); background: var(--cor-abaixo); }
 .grafico__barra--na-meta { fill: var(--cor-na-meta); background: var(--cor-na-meta); }
 .grafico__barra--acima { fill: var(--cor-acima); background: var(--cor-acima); }
-.grafico__barra--sem-meta { fill: var(--cor-sem-dados); background: var(--cor-sem-dados); }
+.grafico__barra--sem-meta { fill: var(--cor-sem-meta); background: var(--cor-sem-meta); }
 .grafico__barra--sem-dados { fill: var(--cor-borda-forte); }
 
 .grafico__meta {
@@ -703,4 +703,10 @@ input[type='file'].entrada {
 .aviso-atualizacao__acoes {
   display: flex;
   gap: var(--espaco-2);
+}
+
+.link-bloco {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-toque);
 }

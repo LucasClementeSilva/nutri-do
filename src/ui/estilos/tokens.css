@@ -36,7 +36,7 @@
   --cor-abaixo: #8a6d00;
   --cor-na-meta: var(--cor-verde);
   --cor-acima: var(--cor-grena);
-  --cor-sem-dados: #b8afb1;
+  --cor-sem-meta: #71808f;
 
   --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --fonte-numeros: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, monospace;
@@ -83,6 +83,6 @@
     --cor-abaixo: #e8c45a;
     --cor-na-meta: #5ed3a0;
     --cor-acima: #f08aa0;
-    --cor-sem-dados: #6b6164;
+    --cor-sem-meta: #8796a6;
   }
 }

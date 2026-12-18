@@ -90,6 +90,8 @@ export function Importar() {
 
         {estado.etapa === 'senha' && (
           <form className="formulario" onSubmit={abrirComSenha} noValidate>
+{/* Usuário oculto: ajuda gerenciadores de senha a associar a senha do backup a este app. */}
+            <input type="text" name="usuario" autoComplete="username" value="Backup do Nutri.do" readOnly hidden />
             <CampoTexto rotulo="Senha do backup" type="password" autoComplete="current-password" value={senha}
               onChange={(e) => setSenha(e.target.value)} autoFocus />
             <div className="acoes">
