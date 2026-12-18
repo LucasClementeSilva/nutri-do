@@ -17,7 +17,12 @@ function cabecalhosDeProducao(): Record<string, string> {
   return cabecalhos;
 }
 
+const pacote = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+
 export default defineConfig({
+  define: {
+    __VERSAO_APP__: JSON.stringify(pacote.version),
+  },
   preview: {
     headers: cabecalhosDeProducao(),
   },
