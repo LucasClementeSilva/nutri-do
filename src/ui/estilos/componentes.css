@@ -493,3 +493,113 @@
   display: grid;
   gap: var(--espaco-2);
 }
+
+/* ---------- Histórico ---------- */
+
+.estatisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco-2);
+  margin: var(--espaco-4) 0 0;
+}
+
+.estatisticas .cartao {
+  padding: var(--espaco-3);
+}
+
+.estatisticas dt {
+  color: var(--cor-texto-suave);
+  font-size: 0.8125rem;
+}
+
+.estatisticas dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.estatisticas dd.pequeno {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.grafico {
+  width: 100%;
+  height: 12rem;
+}
+
+.grafico__grade {
+  stroke: var(--cor-borda);
+  stroke-width: 1;
+}
+
+.grafico__eixo {
+  fill: var(--cor-texto-suave);
+  font-size: 9px;
+}
+
+.grafico__barra--abaixo { fill: var(--cor-abaixo); background: var(--cor-abaixo); }
+.grafico__barra--na-meta { fill: var(--cor-na-meta); background: var(--cor-na-meta); }
+.grafico__barra--acima { fill: var(--cor-acima); background: var(--cor-acima); }
+.grafico__barra--sem-meta { fill: var(--cor-sem-dados); background: var(--cor-sem-dados); }
+.grafico__barra--sem-dados { fill: var(--cor-borda-forte); }
+
+.grafico__meta {
+  fill: none;
+  stroke: var(--cor-texto);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-1) var(--espaco-4);
+  margin: var(--espaco-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-1);
+}
+
+.legenda__cor {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.legenda__linha {
+  display: inline-block;
+  width: 1rem;
+  border-top: 2px dashed var(--cor-texto);
+}
+
+details summary {
+  min-height: var(--alvo-toque);
+  display: flex;
+  align-items: center;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+  padding: var(--espaco-1) var(--espaco-2);
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+.tabela td {
+  font-variant-numeric: tabular-nums;
+}
