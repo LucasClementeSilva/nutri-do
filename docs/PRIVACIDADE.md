@@ -32,8 +32,9 @@ Revisado em 18/12/2026. O texto mostrado ao usuário está na tela "Privacidade 
 **Não são coletados:** nome, e-mail, telefone, localização, identificadores de aparelho, fotos, contatos,
 dados de uso ou de navegação.
 
-**Hospedagem:** ao baixar os arquivos do app, o Cloudflare Pages recebe, como qualquer site, o IP e os
-cabeçalhos da requisição (ex.: navegador). Esses registros técnicos são do provedor. O app não os coleta, não
+**Hospedagem:** ao baixar os arquivos do app, o Cloudflare (Workers, só arquivos estáticos) recebe, como qualquer
+site, o IP e os cabeçalhos da requisição (ex.: navegador). Ele também pede ao navegador, pelos cabeçalhos
+`NEL`/`Report-To`, que relate **falhas** de rede ao próprio Cloudflare; esses relatórios não contêm dados do app. Esses registros técnicos são do provedor. O app não os coleta, não
 os consulta e não envia dados de saúde nessas requisições. Os dados de saúde não aparecem em URLs, títulos
 nem nomes de arquivo.
 

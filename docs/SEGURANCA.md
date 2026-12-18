@@ -14,7 +14,7 @@ Revisado em 18/12/2026 (Etapa 8). Reveja a cada mudança que toque em dados, red
 | Arquivo de backup importado | arquivo externo, possivelmente adulterado | limite de 10 MB antes de ler, validação completa, gravação tudo ou nada |
 | `taco.json` | build (CSVs versionados) | hashes dos CSVs e regeneração conferidos no CI |
 | URL (`#/rota`) | usuário/links | só nomes de tela; rota desconhecida cai em "Dia" |
-| Código do app | Cloudflare Pages + service worker | HTTPS, CSP estrita, precache só da mesma origem |
+| Código do app | Cloudflare Workers (só arquivos estáticos) + service worker | HTTPS, CSP estrita, precache só da mesma origem |
 | Dependências npm | registro npm | lockfile, versões exatas, `ignore-scripts`, `npm audit`, Dependabot |
 
 Não existem: autenticação, sessão, cookies, chamadas de rede em tempo de uso, upload para servidor,
@@ -89,9 +89,13 @@ camada de defesa". Legenda: ✅ atendido · ➖ não se aplica (com motivo) · �
   de um backup vazado (ver seção 3).
 
 ### V12 Comunicação segura
-- ✅ Servido só por HTTPS (Cloudflare Pages) com `Strict-Transport-Security: max-age=63072000; includeSubDomains;
-  preload`. O domínio de topo `.dev` (de `*.pages.dev`) já está na lista de pré-carregamento HSTS dos
-  navegadores.
+- ✅ Servido por HTTPS (Cloudflare Workers, `*.workers.dev`) com `Strict-Transport-Security: max-age=63072000;
+  includeSubDomains; preload`. O domínio de topo `.dev` inteiro está na lista de pré-carregamento HSTS dos
+  navegadores, então eles nunca usam `http://` (o `http://` de `*.workers.dev` não redireciona, mas não é alcançável
+  por navegadores).
+- ⚠️ O Cloudflare acrescenta `NEL`/`Report-To` (Network Error Logging): o navegador pode relatar falhas de rede ao
+  próprio Cloudflare (`success_fraction: 0.0`, ou seja, só falhas). Não carrega dados do app; o provedor já vê
+  o IP de quem acessa.
 - ✅ Nenhuma requisição a outros domínios durante o uso (`connect-src 'self'`; confirmado no E2E, inclusive offline).
 
 ### V13 Configuração
@@ -218,4 +222,4 @@ npm audit --omit=dev dependências que vão para o app publicado
 
 No navegador (após `npm run build && npm run preview`, que usa a mesma CSP da produção): DevTools → Network sem
 requisições a outros domínios; Console sem violações de CSP; Application → Service Workers e Cache Storage só
-com arquivos da própria origem. Depois do deploy, conferir os cabeçalhos com `curl -sI https://<app>.pages.dev/`.
+com arquivos da própria origem. Depois do deploy: `npm run check:deploy -- https://<endereço publicado>` (docs/DEPLOY.md).
