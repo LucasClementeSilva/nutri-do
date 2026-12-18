@@ -31,3 +31,5 @@ só no aparelho de cada pessoa. São relevantes, por exemplo:
 ## Versões suportadas
 
 Só a versão publicada mais recente recebe correções.
+
+O checklist de segurança e o modelo de ameaças do projeto estão em [docs/SEGURANCA.md](docs/SEGURANCA.md).
