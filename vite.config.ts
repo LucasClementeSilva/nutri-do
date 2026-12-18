@@ -1,8 +1,26 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+/** Cabeçalhos da regra "/*" de public/_headers: o preview local usa a mesma CSP da produção. */
+function cabecalhosDeProducao(): Record<string, string> {
+  const linhas = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').split('\n');
+  const inicio = linhas.indexOf('/*');
+  const cabecalhos: Record<string, string> = {};
+  for (const linha of linhas.slice(inicio + 1)) {
+    if (!/^\s+\S/.test(linha)) break;
+    const i = linha.indexOf(':');
+    cabecalhos[linha.slice(0, i).trim()] = linha.slice(i + 1).trim();
+  }
+  // Em http://localhost, upgrade-insecure-requests e HSTS não se aplicam.
+  return cabecalhos;
+}
+
 export default defineConfig({
+  preview: {
+    headers: cabecalhosDeProducao(),
+  },
   plugins: [
     react(),
     VitePWA({

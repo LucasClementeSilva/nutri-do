@@ -201,6 +201,15 @@
   border-top: 1px solid var(--cor-borda);
 }
 
+/* Lista dentro de cartão mantém o respiro do cartão; a compacta ocupa a borda toda. */
+.lista.cartao {
+  padding: var(--espaco-4);
+}
+
+.lista.cartao.lista--compacta {
+  padding: 0;
+}
+
 .suave {
   color: var(--cor-texto-suave);
 }
@@ -269,7 +278,6 @@
 /* ---------- Alimentos e prévia ---------- */
 
 .lista--compacta {
-  padding: 0;
   overflow: hidden;
 }
 
