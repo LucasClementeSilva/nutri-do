@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
  * Navegação pelo hash (#/dia, #/metas...). O hash carrega só o nome da tela:
  * nunca datas, quantidades ou qualquer dado de saúde.
  */
-export const ROTAS = ['dia', 'registrar', 'historico', 'metas', 'perfil', 'micros', 'alimentos', 'mais'] as const;
+export const ROTAS = ['dia', 'registrar', 'historico', 'metas', 'perfil', 'micros', 'alimentos', 'mais', 'dados', 'privacidade'] as const;
 export type Rota = (typeof ROTAS)[number];
 
 const ROTA_INICIAL: Rota = 'dia';
