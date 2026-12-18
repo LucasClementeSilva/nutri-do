@@ -1,0 +1,55 @@
+/*
+ * Tokens de design. Paleta inspirada em grená, verde e branco (apenas cores;
+ * nenhum escudo, nome ou símbolo de clube). Contrastes conferidos para WCAG AA.
+ */
+:root {
+  color-scheme: light dark;
+
+  --cor-grena: #870a28;
+  --cor-verde: #00613c;
+  --cor-branco: #ffffff;
+
+  --cor-fundo: #faf7f6;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1c1a1b;
+  --cor-texto-suave: #5b5557;
+  --cor-borda: #ddd5d6;
+  --cor-primaria: var(--cor-grena);
+  --cor-sobre-primaria: var(--cor-branco);
+  --cor-destaque: var(--cor-verde);
+  --cor-sobre-destaque: var(--cor-branco);
+  --cor-foco: #0b57d0;
+  --cor-alerta: #9a3412;
+  --cor-ok: var(--cor-verde);
+
+  --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fonte-numeros: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, monospace;
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-6: 1.5rem;
+  --espaco-8: 2rem;
+
+  --raio: 0.75rem;
+  --alvo-toque: 44px;
+  --largura-max: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #141012;
+    --cor-superficie: #1f191b;
+    --cor-texto: #f3eeef;
+    --cor-texto-suave: #b9afb2;
+    --cor-borda: #3a3033;
+    --cor-primaria: #f08aa0;
+    --cor-sobre-primaria: #2a0610;
+    --cor-destaque: #5ed3a0;
+    --cor-sobre-destaque: #00261a;
+    --cor-foco: #8ab4f8;
+    --cor-alerta: #fdba74;
+    --cor-ok: #5ed3a0;
+  }
+}
