@@ -11,6 +11,7 @@ import { useToast } from '../comum/Toast';
 import { Valor } from '../comum/Valor';
 import { ResumoDia } from '../resumo/ResumoDia';
 import { ItemRegistro } from './ItemRegistro';
+import { LembreteBackup } from './LembreteBackup';
 import { NavegadorDia } from './NavegadorDia';
 
 export function TelaDia({ data, hoje, setData, navegar }: PropsTela) {
@@ -37,6 +38,7 @@ export function TelaDia({ data, hoje, setData, navegar }: PropsTela) {
   return (
     <>
       <Cabecalho titulo="Nutri.do" />
+      <LembreteBackup navegar={navegar} />
       <NavegadorDia data={data} hoje={hoje} setData={setData} />
 
       <ResumoDia data={data} registros={registros} navegar={navegar} />
