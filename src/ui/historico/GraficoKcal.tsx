@@ -5,11 +5,12 @@ import type { PontoSerie } from '../../domain/acompanhamento';
 const ALTURA = 180;
 const MARGEM_ESQ = 40;
 const MARGEM_BAIXO = 22;
-const LARGURA_SLOT = 24;
+const LARGURA = 340;
 
 /** Gráfico de barras (kcal do dia) com a linha da meta vigente de cada dia. SVG próprio. */
 export function GraficoKcal({ serie }: { serie: PontoSerie[] }) {
-  const largura = MARGEM_ESQ + serie.length * LARGURA_SLOT;
+  const largura = LARGURA;
+  const LARGURA_SLOT = (LARGURA - MARGEM_ESQ) / Math.max(1, serie.length);
   const maior = Math.max(1, ...serie.map((p) => Math.max(p.kcal, p.metaKcal ?? 0)));
   const topo = Math.ceil((maior * 1.1) / 500) * 500;
   const altUtil = ALTURA - MARGEM_BAIXO - 8;
@@ -28,7 +29,7 @@ export function GraficoKcal({ serie }: { serie: PontoSerie[] }) {
   const descricao = `Gráfico de energia por dia em ${serie.length} dias. ${comDados.length} dia(s) com registro.`;
 
   return (
-    <svg className="grafico" viewBox={`0 0 ${largura} ${ALTURA}`} role="img" aria-label={descricao} preserveAspectRatio="none">
+    <svg className="grafico" viewBox={`0 0 ${largura} ${ALTURA}`} role="img" aria-label={descricao}>
       {[0, topo / 2, topo].map((v) => (
         <g key={v}>
           <line className="grafico__grade" x1={MARGEM_ESQ} x2={largura} y1={y(v)} y2={y(v)} />
