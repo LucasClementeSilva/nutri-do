@@ -12,7 +12,8 @@ import { fileURLToPath } from 'node:url';
 export const HOSTS_PERMITIDOS = [
   { host: 'www.w3.org', motivo: 'namespaces SVG/XHTML', arquivo: /.*/ },
   { host: 'react.dev', motivo: 'link em mensagens de erro do React', arquivo: /^index-.*\.js$/ },
-  { host: 'bit.ly', motivo: 'link em aviso de console do Workbox', arquivo: /^workbox-.*\.js$/ },
+  { host: 'bit.ly', motivo: 'links em mensagens de erro do Workbox e do Dexie', arquivo: /^(workbox-|index-).*\.js$/ },
+  { host: 'tinyurl.com', motivo: 'link em mensagem de erro do Dexie (IndexedDB ausente)', arquivo: /^index-.*\.js$/ },
 ];
 
 export const PADROES_SEGREDO = [
