@@ -29,6 +29,8 @@ Stack: Vite 8 + React 19 + TypeScript 7 (strict) + vite-plugin-pwa + Dexie 4 + V
 ```
 npm ci                 instala exatamente o lockfile
 npm run dev            servidor de desenvolvimento (vite --host para testar no celular)
+npm run build:taco     regenera src/data/taco.json a partir de data/taco-csv
+npm run check:taco     falha se o taco.json estiver desatualizado
 npm run typecheck      tsc --noEmit
 npm test               vitest run
 npm run check:src      APIs proibidas em src/
@@ -67,6 +69,7 @@ npm run check          tudo acima, na ordem
 - Exclusão lógica (`excluidoEm`) em registros e alimentos próprios, para sincronização futura. "Apagar todos os meus dados" apaga de verdade.
 - Metas com o mesmo início se substituem (índice único `&inicio`). Histórico só leitura.
 - Sem PIN no app no MVP (risco aceito e documentado).
-- `taco.json` versionado; o CI confere que é igual ao regenerado.
+- `taco.json` versionado; o CI confere que é igual ao regenerado e que os CSVs batem com os hashes de `data/taco-csv/ORIGEM.md`.
+- Os CSVs do taco-api conferem 100% com a planilha original da Unicamp (ver ORIGEM.md). 6 alimentos não têm kcal na TACO ("*", em reavaliação), entre eles leite integral e desnatado UHT: a UI sinaliza e sugere cadastrar pelo rótulo.
 - Cores: grená, verde e branco (só as cores; nenhum escudo, nome ou símbolo de clube).
 - Teste de instalação/offline no celular via preview deploy do Cloudflare Pages (SW exige HTTPS). A categoria "PWA" do Lighthouse não existe mais: usar checklist manual.

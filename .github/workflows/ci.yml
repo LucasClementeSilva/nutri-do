@@ -49,6 +49,18 @@ jobs:
       - name: APIs proibidas em src/
         run: npm run check:src
 
+      - name: CSVs da TACO íntegros (hashes do ORIGEM.md)
+        run: |
+          set -euo pipefail
+          cd data/taco-csv
+          grep -oE '^\| `[^`]+` \| `[0-9a-f]{64}` \|$' ORIGEM.md \
+            | sed -E 's/^\| `([^`]+)` \| `([0-9a-f]{64})` \|$/\2  \1/' > /tmp/taco.sha256
+          test "$(wc -l < /tmp/taco.sha256)" -eq 4
+          sha256sum -c /tmp/taco.sha256
+
+      - name: taco.json atualizado em relação aos CSVs
+        run: npm run check:taco
+
       - name: Build
         run: npm run build
 
